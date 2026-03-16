@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ТБД_Азаров | Lab 3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5; --primary-hover: #4338ca;
+            --bg: #f3f4f6; --card-bg: #ffffff;
+            --text-main: #1f2937; --text-muted: #6b7280;
+            --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
+            --border: #e5e7eb; --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); margin: 0; padding: 40px 20px; line-height: 1.5; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding: 20px; background: var(--card-bg); border-radius: 12px; box-shadow: var(--shadow); }
+        .brand { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .mode-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-left: 10px; }
+        .mode-badge.mac { background: #dbeafe; color: #1d4ed8; }
+        .mode-badge.dac { background: #dcfce7; color: #16a34a; }
+
+        .card { background: var(--card-bg); border-radius: 12px; box-shadow: var(--shadow); padding: 25px; margin-bottom: 25px; }
+
+        input, select, textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 1rem; margin-bottom: 15px; box-sizing: border-box;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+        label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--text-muted); }
+
+        button { background-color: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        button:hover { background-color: var(--primary-hover); }
+        button.secondary { background-color: var(--bg); color: var(--text-main); }
+        button.danger { background-color: var(--danger); }
+        button.success { background-color: var(--success); }
+
+        .w-full { width: 100%; }
+        .hidden { display: none !important; }
+        .btn-group { display: flex; gap: 10px; margin-bottom: 20px; }
+
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; margin-top: 10px; }
+        th { text-align: left; padding: 12px 15px; background: #f9fafb; color: var(--text-muted); font-size: 0.85rem; }
+        td { padding: 12px 15px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        .table-input { margin:0; padding:6px; background:transparent; border:1px solid transparent; width:100%; }
+        .table-input:focus { background:white; border-color:var(--primary); }
+
+        .file-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; margin-top: 15px; }
+        .file-item { border: 1px solid var(--border); padding: 15px; border-radius: 10px; text-align: center; cursor: pointer; position: relative; background: #fff; }
+        .file-item:hover { border-color: var(--primary); background: #f9fafb; }
+        .file-icon { font-size: 2.5rem; margin-bottom: 8px; }
+        .badge { position: absolute; top: 5px; right: 5px; font-size: 0.7rem; padding: 2px 6px; background: #eee; border-radius: 4px; }
+
+        .checkbox-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 15px; }
+        .checkbox-item { display: flex; align-items: center; gap: 5px; background: #f9fafb; padding: 8px; border-radius: 6px; }
+        .checkbox-item input { width: auto; margin: 0; }
+        .result-box { background: #e0e7ff; color: #3730a3; padding: 15px; border-radius: 8px; margin-top: 10px; font-family: monospace; }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+        .modal { background: white; padding: 25px; border-radius: 12px; width: 700px; max-width: 95vw; max-height: 90vh; overflow-y: auto; }
+
+        /* ACL Matrix styles */
+        .acl-table { font-size: 0.8rem; }
+        .acl-table th, .acl-table td { padding: 6px 8px; text-align: center; white-space: nowrap; }
+        .acl-table th:first-child, .acl-table td:first-child { text-align: left; }
+        .acl-table input[type="checkbox"] { width: 16px; height: 16px; margin: 0; cursor: pointer; }
+        .acl-table input[type="text"] { width: 70px; padding: 2px 4px; font-size: 0.75rem; margin: 0; text-align: center; }
+        .acl-table .resource-header { background: #eef2ff; font-weight: 700; color: var(--primary); }
+
+        .acl-user-section { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+        .acl-user-header { background: #f9fafb; padding: 10px 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .acl-user-header:hover { background: #f3f4f6; }
+        .acl-user-body { padding: 10px; }
+
+        /* Verification results */
+        .verify-table td { font-size: 0.8rem; }
+        .verify-ok { color: var(--success); font-weight: 600; }
+        .verify-denied { color: var(--danger); font-weight: 600; }
+        .verify-info { color: var(--warning); font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div>
+            <span class="brand">ТБД_Азаров | Lab 3</span>
+            <span id="mode-badge" class="mode-badge dac">DAC</span>
+        </div>
+        <div>
+            <span id="header-user" style="font-weight: 600; margin-right: 15px;"></span>
+            <button class="secondary" onclick="alert('Азаров І.С.')">Про автора</button>
+            <button id="logoutBtn" onclick="logout()" class="danger hidden">Вихід</button>
+        </div>
+    </div>
+
+    <div id="calc-section" class="card">
+        <h2>🔐 Калькулятор стійкості</h2>
+        <div class="checkbox-grid">
+            <div class="checkbox-item"><input type="checkbox" id="c-low" checked><label for="c-low">a-z (26)</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="c-up"><label for="c-up">A-Z (26)</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="c-dig"><label for="c-dig">0-9 (10)</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="c-spc"><label for="c-spc">!@# (33)</label></div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: flex-end;">
+            <div style="flex-grow: 1;">
+                <label>Довжина пароля (L)</label>
+                <input type="number" id="c-len" value="8" min="1" style="margin-bottom: 0;">
+            </div>
+            <button onclick="calcEntropy()" style="height: 42px;">Розрахувати</button>
+        </div>
+        <div id="calc-res" class="result-box hidden"></div>
+    </div>
+
+    <div id="auth-view">
+        <div class="card" style="max-width: 400px; margin: 0 auto;">
+            <div class="btn-group">
+                <button id="tab-login" class="w-full" onclick="switchTab('login')">Вхід</button>
+                <button id="tab-reg" class="w-full secondary" onclick="switchTab('reg')">Реєстрація</button>
+            </div>
+
+            <div id="form-login">
+                <label>Логін</label><input type="text" id="l-user">
+                <label>Пароль</label><input type="password" id="l-pass">
+                <button class="w-full" onclick="login()">Увійти</button>
+                <p style="text-align:center; font-size:0.8rem; color:#666; margin-top:10px;">Спробуйте: Azarov / Admin123!</p>
+            </div>
+
+            <div id="form-reg" class="hidden">
+                <label>Логін</label><input type="text" id="r-user">
+                <label>Вимога</label>
+                <select id="r-mode" onchange="updateGenConstraint()">
+                    <option value="simple">Простий</option><option value="complex">Складний</option>
+                </select>
+                <div style="background:var(--bg); padding:10px; border-radius:8px; margin-bottom:15px;">
+                    <label style="margin-top:0">Генератор</label>
+                    <div style="display:flex; gap:5px;">
+                        <input type="number" id="g-len" value="8" min="1" style="width:70px; margin:0;">
+                        <button class="secondary" onclick="generatePass()" style="margin:0; flex-grow:1;">Згенерувати</button>
+                    </div>
+                </div>
+                <label>Пароль</label><input type="text" id="r-pass">
+                <button class="w-full" onclick="register()">Зареєструвати</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== АДМІН ПАНЕЛЬ ====== -->
+    <div id="admin-view" class="hidden">
+
+        <!-- Секція вибору технології -->
+        <div class="card">
+            <h3>⚙️ Налаштування технології розмежування доступу</h3>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <select id="access-mode-select" style="width: 300px; margin: 0;">
+                    <option value="mac">🔒 Мандатне розмежування (MAC)</option>
+                    <option value="dac">📋 Дискреційне розмежування (DAC)</option>
+                </select>
+                <button onclick="changeAccessMode()">Змінити режим</button>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 10px;">
+                <strong>MAC</strong> — доступ визначається рівнем допуску користувача та грифом секретності ресурсу.<br>
+                <strong>DAC</strong> — доступ визначається матрицею прав (ACL) для кожного користувача та ресурсу.
+            </p>
+        </div>
+
+        <!-- Користувачі -->
+        <div class="card">
+            <h3>👥 Користувачі</h3>
+            <div class="table-container">
+                <table id="admin-users-table">
+                    <thead><tr>
+                        <th>Логін</th><th>Пароль</th><th>Вимога</th>
+                        <th id="th-clearance">Допуск (Закон України)</th>
+                        <th id="th-rights">Права (0-3)</th>
+                        <th id="th-download">Завант./Запуск</th>
+                    </tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ACL Matrix tabs (тільки DAC) -->
+        <div id="acl-section" class="card">
+            <!-- Tab Nav -->
+            <div style="display:flex; gap:0; border-bottom: 2px solid var(--border); margin-bottom:15px;">
+                <button id="tab-acl-matrix" onclick="switchDACTab('matrix')" style="width:auto; border-radius:8px 8px 0 0; border-bottom:none; background:var(--primary); color:#fff;">📋 Матриця ACL</button>
+                <button id="tab-acl-groups" onclick="switchDACTab('groups')" style="width:auto; border-radius:8px 8px 0 0; border-bottom:none; background:var(--bg); color:var(--text);">👥 Керування групами</button>
+            </div>
+
+            <!-- ACL Matrix Panel -->
+            <div id="dac-matrix-panel">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <h3 style="margin:0">📋 Матриця доступу (ACL) — по групах</h3>
+                    <div>
+                        <button onclick="saveACL()" style="margin-right:5px;">💾 Зберегти ACL</button>
+                        <button class="secondary" onclick="verifyAllAccess()">✅ Перевірити</button>
+                    </div>
+                </div>
+                <div id="acl-matrix-container"></div>
+            </div>
+
+            <!-- Group Management Panel -->
+            <div id="dac-groups-panel" class="hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <h3 style="margin:0">👥 Групи доступу</h3>
+                    <button onclick="createGroup()" style="width:auto;">+ Нова група</button>
+                </div>
+                <div id="groups-list-container"></div>
+            </div>
+        </div>
+
+        <!-- Файлова система -->
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h3 style="margin:0">📂 Файлова система</h3>
+                <button onclick="openCreateModal()" style="width:auto;">+ Створити</button>
+            </div>
+            <div style="margin-bottom:10px;">Шлях: /<span class="path-text" style="font-weight:bold;"></span></div>
+            <button id="admin-back-btn" class="secondary hidden" onclick="goBack()" style="margin-bottom:10px; padding:5px 10px;">⬅️ Назад</button>
+            <div class="table-container">
+                <table id="admin-files-table">
+                    <thead><tr><th>Ім'я</th><th>Тип</th><th id="th-file-level">Гриф Секретності</th><th>Дія</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== ПАНЕЛЬ КОРИСТУВАЧА ====== -->
+    <div id="user-view" class="hidden">
+        <div class="card">
+            <h3>👤 Мій кабінет</h3>
+            <p id="u-info-mac">Допуск: <strong id="u-clearance"></strong> | Права: <strong id="u-rights"></strong> | Завант./Запуск: <strong id="u-download"></strong></p>
+            <p id="u-info-dac" class="hidden" style="font-size:0.9rem; color: var(--text-muted);">
+                Режим: <strong>DAC (дискреційний)</strong> — ваші права визначаються індивідуальною матрицею доступу (ACL).
+            </p>
+            <div style="display:flex; gap:10px; align-items:center; max-width:400px;">
+                <input type="text" id="u-new-pass" placeholder="Новий пароль" style="margin:0;">
+                <button onclick="userChangePass()" style="width:auto;">Змінити</button>
+            </div>
+        </div>
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="margin:0">📂 Файли</h3>
+                <button id="user-create-btn" onclick="openCreateModal()" class="hidden" style="width:auto;">+ Створити</button>
+            </div>
+            <div style="margin-bottom:15px;">Шлях: /<span class="path-text" style="font-weight:bold;"></span></div>
+            <div id="user-files-grid" class="file-grid"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Модалка перегляду файлу -->
+<div id="view-modal" class="modal-overlay hidden">
+    <div class="modal">
+        <h3 id="view-title"></h3>
+        <div id="view-body" style="margin:15px 0;"></div>
+        <textarea id="edit-content" class="file-editor hidden"></textarea>
+        <div id="view-actions" class="btn-group" style="margin-bottom:15px; justify-content: center;"></div>
+        <button class="danger w-full" onclick="closeModal('view-modal')">Закрити вікно</button>
+    </div>
+</div>
+
+<!-- Модалка створення файлу -->
+<div id="create-modal" class="modal-overlay hidden">
+    <div class="modal">
+        <h3>Створення</h3>
+        <select id="cf-type" onchange="document.getElementById('content-area').style.display=this.value==='folder'?'none':'block'">
+            <option value="txt">📄 Текст</option>
+            <option value="folder">📁 Папка</option>
+            <option value="exe">🚀 EXE</option>
+        </select>
+        <input type="text" id="cf-name" placeholder="Назва (наприклад, test.txt)">
+        <div id="content-area"><textarea id="cf-content" placeholder="Вміст..." rows="5"></textarea></div>
+        <div id="cf-level-section">
+            <label>Гриф секретності (Закон України):</label>
+            <select id="cf-level">
+                <option value="0">0 - Нетаємно (Відкрита інформація)</option>
+                <option value="1">1 - Конфіденційно (ДСК)</option>
+                <option value="2">2 - Таємно (Державна таємниця)</option>
+                <option value="3">3 - Цілком таємно (Державна таємниця)</option>
+            </select>
+        </div>
+        <div class="btn-group" style="margin-top:15px;">
+            <button class="w-full" onclick="createFile()">Створити</button>
+            <button class="w-full secondary" onclick="closeModal('create-modal')">Скасувати</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка примусової зміни пароля -->
+<div id="force-modal" class="modal-overlay hidden">
+    <div class="modal">
+        <h3 style="color:var(--danger)">⚠️ Увага</h3>
+        <p>Адміністратор вимагає складний пароль!</p>
+        <input type="text" id="fc-pass"><button class="w-full" onclick="forceUpdate()">Оновити</button>
+    </div>
+</div>
+
+<!-- Модалка верифікації -->
+<div id="verify-modal" class="modal-overlay hidden">
+    <div class="modal" style="width: 900px;">
+        <h3>✅ Результати перевірки коректності ACL</h3>
+        <div id="verify-results"></div>
+        <button class="danger w-full" onclick="closeModal('verify-modal')" style="margin-top:15px;">Закрити</button>
+    </div>
+</div>
+
+<script>
+    const API = 'http://localhost:3000/api';
+    let currentUser = null;
+    let currentPath = '';
+    let currentViewingFile = '';
+    let accessMode = 'dac';
+    let aclData = {};
+
+    const CLEARANCE_LABELS = [
+        '0 - Нетаємно (Відкрита інф-я)',
+        '1 - Конфіденційно (ДСК)',
+        '2 - Таємно (Держ. таємниця)',
+        '3 - Цілком таємно (Держ. таємниця)'
+    ];
+
+    // === API HELPERS ===
+    async function apiGet(ep) { const r = await fetch(API + ep); return r.json(); }
+    async function apiPost(ep, d) { await fetch(API + ep, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)}); }
+    async function apiPut(ep, d) { await fetch(API + ep, {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)}); }
+    async function apiDel(ep) { await fetch(API + ep, {method:'DELETE'}); }
+
+    // Завантаження режиму при старті
+    async function loadAccessMode() {
+        const res = await apiGet('/access-mode');
+        accessMode = res.mode;
+        updateModeBadge();
+    }
+
+    function updateModeBadge() {
+        const badge = document.getElementById('mode-badge');
+        badge.textContent = accessMode.toUpperCase();
+        badge.className = 'mode-badge ' + accessMode;
+    }
+
+    // === АВТЕНТИФІКАЦІЯ ===
+    function switchTab(t) {
+        document.getElementById('form-login').classList.toggle('hidden', t!=='login');
+        document.getElementById('form-reg').classList.toggle('hidden', t!=='reg');
+        document.getElementById('tab-login').classList.toggle('secondary', t!=='login');
+        document.getElementById('tab-reg').classList.toggle('secondary', t!=='reg');
+    }
+
+    async function login() {
+        try {
+            const uVal = document.getElementById('l-user').value;
+            const pVal = document.getElementById('l-pass').value;
+            const users = await apiGet('/users');
+            const user = users.find(u => u.user === uVal && u.pass === pVal);
+
+            if (user) {
+                if (user.mode === 'complex' && !checkComplexity(user.pass).isComplex) {
+                    currentUser = user;
+                    document.getElementById('auth-view').classList.add('hidden');
+                    document.getElementById('calc-section').classList.add('hidden');
+                    document.getElementById('force-modal').classList.remove('hidden');
+                    return;
+                }
+                enter(user);
+            } else alert('Невірні дані');
+        } catch(e) { console.error(e); alert('Помилка сервера'); }
+    }
+
+    async function enter(user) {
+        currentUser = user;
+        if(currentUser.fileRights === undefined) currentUser.fileRights = 0;
+        if(currentUser.canDownload === undefined) currentUser.canDownload = false;
+
+        await loadAccessMode();
+
+        document.getElementById('auth-view').classList.add('hidden');
+        document.getElementById('calc-section').classList.add('hidden');
+        document.getElementById('logoutBtn').classList.remove('hidden');
+        document.getElementById('header-user').innerText = user.user;
+
+        if (user.user === 'Azarov') {
+            document.getElementById('admin-view').classList.remove('hidden');
+            renderAdmin();
+        } else {
+            document.getElementById('user-view').classList.remove('hidden');
+            renderUser();
+        }
+    }
+
+    async function register() {
+        const user = document.getElementById('r-user').value;
+        const pass = document.getElementById('r-pass').value;
+        const mode = document.getElementById('r-mode').value;
+        if(!user || !pass) return alert('Заповніть поля');
+        if(mode==='complex' && !checkComplexity(pass).isComplex) return alert('Пароль простий!');
+
+        const users = await apiGet('/users');
+        if(users.find(u => u.user === user)) return alert('Користувач існує');
+
+        users.push({ user, pass, mode, clearance: 0, fileRights: 0, canDownload: false });
+        await apiPost('/users', users);
+
+        // Додати в ACL (DAC)
+        await apiPost('/users/add-to-acl', { username: user });
+
+        alert('Успіх!'); switchTab('login');
+    }
+
+    // === ЗМІНА РЕЖИМУ ДОСТУПУ ===
+    async function changeAccessMode() {
+        const newMode = document.getElementById('access-mode-select').value;
+        await apiPut('/access-mode', { mode: newMode });
+        accessMode = newMode;
+        updateModeBadge();
+        renderAdmin();
+        alert(`Режим змінено на: ${newMode.toUpperCase()}`);
+    }
+
+    // === АДМІН ПАНЕЛЬ ===
+    async function renderAdmin() {
+        document.getElementById('access-mode-select').value = accessMode;
+
+        // Показати/приховати MAC-специфічні колонки
+        const isMAC = accessMode === 'mac';
+        document.getElementById('th-clearance').style.display = isMAC ? '' : 'none';
+        document.getElementById('th-rights').style.display = isMAC ? '' : 'none';
+        document.getElementById('th-download').style.display = isMAC ? '' : 'none';
+        document.getElementById('th-file-level').style.display = isMAC ? '' : 'none';
+
+        // ACL секція тільки для DAC
+        document.getElementById('acl-section').classList.toggle('hidden', isMAC);
+
+        const users = await apiGet('/users');
+        const tbody = document.getElementById('admin-users-table').querySelector('tbody');
+        tbody.innerHTML = '';
+
+        users.forEach(u => {
+            const rightsOpts = [
+                {v:0, t:'0 - Ні'}, {v:1, t:'1 - Чит.'}, {v:2, t:'2 - Дод/Ред'}, {v:3, t:'3 - Повні'}
+            ].map(o => `<option value="${o.v}" ${u.fileRights==o.v?'selected':''}>${o.t}</option>`).join('');
+
+            const downloadCb = `<input type="checkbox" onchange="updateUserAttr('${u.user}','canDownload',this.checked)" ${u.canDownload ? 'checked' : ''} style="width:20px; height:20px;">`;
+
+            const clearanceOpts = [0,1,2,3].map(i => `<option value="${i}" ${u.clearance==i?'selected':''}>${CLEARANCE_LABELS[i]}</option>`).join('');
+
+            const macCols = isMAC ? `
+                <td><select class="table-input" onchange="updateUserAttr('${u.user}','clearance',this.value)">${clearanceOpts}</select></td>
+                <td><select class="table-input" onchange="updateUserAttr('${u.user}','fileRights',this.value)">${rightsOpts}</select></td>
+                <td style="text-align:center;">${downloadCb}</td>
+            ` : '';
+
+            tbody.innerHTML += `<tr>
+                <td>${u.user}</td>
+                <td><input class="table-input" value="${u.pass}" onchange="updateUserAttr('${u.user}','pass',this.value)"></td>
+                <td><select class="table-input" onchange="updateUserAttr('${u.user}','mode',this.value)">
+                    <option value="simple" ${u.mode=='simple'?'selected':''}>Simple</option>
+                    <option value="complex" ${u.mode=='complex'?'selected':''}>Complex</option>
+                </select></td>
+                ${macCols}
+            </tr>`;
+        });
+
+        if (!isMAC) {
+            await renderACLMatrix();
+        }
+
+        renderFilesAdmin();
+    }
+
+    // === DAC TABS ===
+    function switchDACTab(tab) {
+        const isMatrix = tab === 'matrix';
+        document.getElementById('dac-matrix-panel').classList.toggle('hidden', !isMatrix);
+        document.getElementById('dac-groups-panel').classList.toggle('hidden', isMatrix);
+        document.getElementById('tab-acl-matrix').style.background = isMatrix ? 'var(--primary)' : 'var(--bg)';
+        document.getElementById('tab-acl-matrix').style.color = isMatrix ? '#fff' : 'var(--text)';
+        document.getElementById('tab-acl-groups').style.background = !isMatrix ? 'var(--primary)' : 'var(--bg)';
+        document.getElementById('tab-acl-groups').style.color = !isMatrix ? '#fff' : 'var(--text)';
+        if (!isMatrix) renderGroupsList();
+    }
+
+    // === ACL МАТРИЦЯ (по групах) ===
+    async function renderACLMatrix() {
+        aclData = await apiGet('/acl');
+        const groups = await apiGet('/groups');
+        const files = await apiGet('/files?path=');
+        const container = document.getElementById('acl-matrix-container');
+
+        const resources = files.filter(f => !f.isDir);
+
+        // Create group selector
+        let html = '<div style="margin-bottom: 20px;">';
+        html += '<label for="acl-group-select" style="display:inline-block; margin-right: 10px;">👥 Оберіть групу для налаштування прав:</label>';
+        html += '<select id="acl-group-select" style="width: auto; display: inline-block; padding: 8px;" onchange="renderACLTableForGroup()">';
+        if (groups.length === 0) {
+            html += '<option value="">— немає груп —</option>';
+        } else {
+            groups.forEach(g => {
+                html += `<option value="${g.name}">${g.name} (${g.members.length} учасників)</option>`;
+            });
+        }
+        html += '</select></div>';
+        html += '<div id="acl-group-table-container"></div>';
+
+        container.innerHTML = html;
+
+        if (groups.length > 0) {
+            window._aclResources = resources;
+            renderACLTableForGroup();
+        }
+    }
+
+    function renderACLTableForGroup() {
+        const groupSelect = document.getElementById('acl-group-select');
+        if (!groupSelect) return;
+        const selectedGroup = groupSelect.value;
+        const resources = window._aclResources || [];
+        const container = document.getElementById('acl-group-table-container');
+
+        const groupACL = aclData[selectedGroup] || {};
+
+        let html = '<div class="table-container" style="max-height: 420px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;">';
+        html += '<table class="acl-table" style="margin-top: 0;">';
+        html += '<thead style="position: sticky; top: 0; z-index: 10; background: #f9fafb; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">';
+        html += '<tr><th>Ресурс</th><th>👁️ Перегляд</th><th>✏️ Редаг.</th><th>💾 Збереж.</th><th>▶️ Викон.</th><th>🕐 Час (09:00-18:00)</th></tr>';
+        html += '</thead><tbody>';
+
+        if (resources.length === 0) {
+            html += '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Немає файлів у системі</td></tr>';
+        }
+
+        resources.forEach(r => {
+            const perms = groupACL[r.relPath] || {};
+            const v = perms.view ? 'checked' : '';
+            const e = perms.edit ? 'checked' : '';
+            const s = perms.save ? 'checked' : '';
+            const x = perms.execute ? 'checked' : '';
+            const tf = perms.timeFrom || '';
+            const tt = perms.timeTo || '';
+            const icon = r.type === 'exe' ? '🚀' : (r.type === 'img' ? '🖼️' : '📄');
+
+            html += `<tr>
+                <td style="font-weight:600; text-align:left; background: #eef2ff;">${icon} ${r.name}</td>
+                <td><input type="checkbox" ${v} onchange="setACL('${selectedGroup}','${r.relPath}','view',this.checked)"></td>
+                <td><input type="checkbox" ${e} onchange="setACL('${selectedGroup}','${r.relPath}','edit',this.checked)"></td>
+                <td><input type="checkbox" ${s} onchange="setACL('${selectedGroup}','${r.relPath}','save',this.checked)"></td>
+                <td><input type="checkbox" ${x} onchange="setACL('${selectedGroup}','${r.relPath}','execute',this.checked)"></td>
+                <td><input type="text" value="${tf}${tt ? '-' + tt : ''}" placeholder="HH:MM-HH:MM" onchange="setACLRestriction('${selectedGroup}','${r.relPath}','time',this.value)" style="width:110px;"></td>
+            </tr>`;
+        });
+
+        html += '</tbody></table></div>';
+        container.innerHTML = html;
+    }
+
+    // === УПРАВЛІННЯ ГРУПАМИ ===
+    async function renderGroupsList() {
+        const groups = await apiGet('/groups');
+        const users = await apiGet('/users');
+        const container = document.getElementById('groups-list-container');
+
+        if (groups.length === 0) {
+            container.innerHTML = '<p style="color:var(--text-muted); text-align:center;">Груп ще немає. Натисніть "+ Нова група".</p>';
+            return;
+        }
+
+        let html = '';
+        groups.forEach((g, idx) => {
+            const memberChecks = users.map(u => {
+                const checked = g.members.includes(u.user) ? 'checked' : '';
+                return `<label style="display:inline-flex; align-items:center; gap:5px; margin:3px 8px 3px 0; font-size:0.85rem;">
+                    <input type="checkbox" ${checked} data-user="${u.user}" data-group="${g.name}" onchange="toggleGroupMember('${g.name}','${u.user}',this.checked)">
+                    ${u.user}
+                </label>`;
+            }).join('');
+
+            html += `
+            <div style="border:1px solid var(--border); border-radius:10px; padding:15px; margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <div>
+                        <strong style="font-size:1rem;">👥 ${g.name}</strong>
+                        <span style="font-size:0.8rem; color:var(--text-muted); margin-left:8px;">${g.members.length} учасників</span>
+                    </div>
+                    <button class="danger" onclick="deleteGroup('${g.name}')" style="width:auto; padding:5px 12px; font-size:0.8rem;">🗑️ Видалити</button>
+                </div>
+                <div style="background:var(--bg); border-radius:8px; padding:10px;">
+                    <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">Учасники:</div>
+                    <div>${memberChecks}</div>
+                </div>
+            </div>`;
+        });
+
+        container.innerHTML = html;
+    }
+
+    async function createGroup() {
+        const name = prompt('Назва нової групи:');
+        if (!name || !name.trim()) return;
+        const res = await fetch('/api/groups', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ name: name.trim() })
+        });
+        if (res.ok) {
+            await renderGroupsList();
+            await renderACLMatrix();
+        } else {
+            alert('Помилка: ' + await res.text());
+        }
+    }
+
+    async function deleteGroup(name) {
+        if (!confirm(`Видалити групу "${name}" та всі її права доступу?`)) return;
+        await fetch(`/api/groups/${encodeURIComponent(name)}`, { method: 'DELETE' });
+        await renderGroupsList();
+        await renderACLMatrix();
+    }
+
+    async function toggleGroupMember(groupName, username, isChecked) {
+        const groups = await apiGet('/groups');
+        const group = groups.find(g => g.name === groupName);
+        if (!group) return;
+        if (isChecked) {
+            if (!group.members.includes(username)) group.members.push(username);
+        } else {
+            group.members = group.members.filter(m => m !== username);
+        }
+        await fetch('/api/groups', {
+            method: 'PUT',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify(groups)
+        });
+        // Update badge count
+        await renderGroupsList();
+    }
+
+    function setACL(group, resource, action, value) {
+        if (!aclData[group]) aclData[group] = {};
+        if (!aclData[group][resource]) {
+            aclData[group][resource] = { view: false, edit: false, save: false, execute: false, timeFrom: null, timeTo: null };
+        }
+        aclData[group][resource][action] = value;
+    }
+
+    function setACLRestriction(group, resource, type, value) {
+        if (!aclData[group]) aclData[group] = {};
+        if (!aclData[group][resource]) {
+            aclData[group][resource] = { view: false, edit: false, save: false, execute: false, timeFrom: null, timeTo: null };
+        }
+        if (type === 'time') {
+            if (value.includes('-')) {
+                const parts = value.split('-');
+                aclData[group][resource].timeFrom = parts[0].trim() || null;
+                aclData[group][resource].timeTo = parts[1].trim() || null;
+            } else if (value) {
+                aclData[group][resource].timeFrom = value.trim();
+                aclData[group][resource].timeTo = null;
+            } else {
+                aclData[group][resource].timeFrom = null;
+                aclData[group][resource].timeTo = null;
+            }
+        }
+    }
+
+    async function saveACL() {
+        await apiPut('/acl', aclData);
+        alert('ACL збережено!');
+    }
+
+    // === ПЕРЕВІРКА КОРЕКТНОСТІ ===
+    async function verifyAllAccess() {
+        const results = await apiGet('/acl/verify-all');
+        const container = document.getElementById('verify-results');
+
+        let html = '';
+        results.forEach(userResult => {
+            const membersList = (userResult.members && userResult.members.length > 0) ? userResult.members.join(', ') : 'немає учасників';
+            html += `<h4 style="margin-top:15px;">👥 ${userResult.group} <span style="font-size:0.8rem; color:var(--text-muted); font-weight:normal;">(${membersList})</span></h4>`;
+            html += '<table class="verify-table" style="width:100%; font-size:0.85rem;"><thead><tr><th>Ресурс</th><th>Тип</th><th>Перегляд</th><th>Редагування</th><th>Збереження</th><th>Виконання</th></tr></thead><tbody>';
+
+            userResult.resources.forEach(r => {
+                html += `<tr><td><strong>${r.name}</strong></td><td>${r.type}</td>`;
+                ['view', 'edit', 'save', 'execute'].forEach(action => {
+                    const p = r.permissions[action];
+                    const cls = p.granted ? 'verify-ok' : 'verify-denied';
+                    const icon = p.granted ? '✅' : '❌';
+                    html += `<td class="${cls}" title="${p.reason}">${icon}</td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+        });
+
+        container.innerHTML = html;
+        document.getElementById('verify-modal').classList.remove('hidden');
+    }
+
+    // === ФАЙЛИ АДМІН ===
+    async function renderFilesAdmin() {
+        const files = await apiGet(`/files?path=${encodeURIComponent(currentPath)}`);
+        const tbody = document.getElementById('admin-files-table').querySelector('tbody');
+        document.querySelectorAll('.path-text').forEach(el => el.innerText = currentPath || 'root');
+
+        const backBtn = document.getElementById('admin-back-btn');
+        if(currentPath) backBtn.classList.remove('hidden'); else backBtn.classList.add('hidden');
+
+        const isMAC = accessMode === 'mac';
+        tbody.innerHTML = '';
+        files.forEach(f => {
+            const safePath = f.relPath;
+            const safeName = f.name.replace(/'/g, "\\'");
+            const action = f.isDir ? `enterFolder('${safeName}')` : `viewFile('${safePath}', '${f.type}')`;
+            const icon = f.isDir ? '📁' : '📄';
+
+            const fileLevelOpts = [0,1,2,3].map(i => `<option value="${i}" ${f.level==i?'selected':''}>${CLEARANCE_LABELS[i]}</option>`).join('');
+
+            const levelCol = isMAC
+                ? `<td><select class="table-input" onchange="changeFileLevel('${safePath}', this.value)">${fileLevelOpts}</select></td>`
+                : `<td style="color:var(--text-muted); font-size:0.8rem;">ACL</td>`;
+
+            tbody.innerHTML += `<tr>
+                <td onclick="${action}" style="cursor:pointer; font-weight:bold; color:var(--primary);">${icon} ${f.name}</td>
+                <td>${f.type}</td>
+                ${levelCol}
+                <td><button class="danger" onclick="deleteFile('${safePath}')" style="padding:5px 10px; font-size:0.8rem;">Видалити</button></td>
+            </tr>`;
+        });
+    }
+
+    // === ПАНЕЛЬ КОРИСТУВАЧА ===
+    async function renderUser() {
+        const isMAC = accessMode === 'mac';
+
+        document.getElementById('u-info-mac').classList.toggle('hidden', !isMAC);
+        document.getElementById('u-info-dac').classList.toggle('hidden', isMAC);
+
+        if (isMAC) {
+            document.getElementById('u-clearance').innerText = CLEARANCE_LABELS[currentUser.clearance];
+            const rText = ['Немає доступу', 'Тільки читання', 'Додавання/Редагування', 'Повний'];
+            document.getElementById('u-rights').innerText = rText[currentUser.fileRights];
+            document.getElementById('u-download').innerText = currentUser.canDownload ? 'Дозволено ✅' : 'Заборонено ❌';
+        }
+
+        const grid = document.getElementById('user-files-grid');
+        grid.innerHTML = '';
+
+        if (isMAC && currentUser.fileRights === 0) {
+            grid.innerHTML = '<p style="color:#666">У вас немає доступу до файлової системи.</p>';
+            document.getElementById('user-create-btn').classList.add('hidden');
+            return;
+        }
+
+        // Кнопка створення
+        const btn = document.getElementById('user-create-btn');
+        if (isMAC) {
+            if(currentUser.fileRights >= 2) btn.classList.remove('hidden'); else btn.classList.add('hidden');
+        } else {
+            btn.classList.add('hidden'); // DAC: тільки адмін створює
+        }
+
+        renderFilesUser();
+    }
+
+    async function renderFilesUser() {
+        const files = await apiGet(`/files?path=${encodeURIComponent(currentPath)}`);
+        const grid = document.getElementById('user-files-grid');
+        document.querySelectorAll('.path-text').forEach(el => el.innerText = currentPath || 'root');
+
+        let html = currentPath ? `<div class="file-item" onclick="goBack()"><div class="file-icon">⬅️</div><strong>Назад</strong></div>` : '';
+
+        const isMAC = accessMode === 'mac';
+
+        if (isMAC) {
+            // MAC: Допуск >= Грифу файлу
+            files.forEach(f => {
+                if (currentUser.clearance >= f.level) {
+                    html += buildFileCard(f);
+                }
+            });
+        } else {
+            // DAC: Перевірка ACL через групи
+            const acl = await apiGet('/acl');
+            const groups = await apiGet('/groups');
+            const userGroups = groups.filter(g => g.members && g.members.includes(currentUser.user));
+
+            files.forEach(f => {
+                if (f.isDir) {
+                    html += buildFileCard(f);
+                } else {
+                    // Union policy: якщо хоч одна група дає view — показуємо файл
+                    let effectivePerms = null;
+                    for (const group of userGroups) {
+                        const groupACL = acl[group.name] || {};
+                        const perms = groupACL[f.relPath];
+                        if (perms && perms.view) {
+                            effectivePerms = perms;
+                            break;
+                        }
+                    }
+                    if (effectivePerms) {
+                        html += buildFileCard(f, effectivePerms);
+                    }
+                }
+            });
+        }
+
+        if (!html || html === '') {
+            html = '<p style="color:#666">Немає файлів, до яких ви маєте доступ.</p>';
+        }
+
+        grid.innerHTML = html;
+    }
+
+    function buildFileCard(f, dacPerms) {
+        const safePath = f.relPath;
+        const safeName = f.name.replace(/'/g, "\\'");
+        const action = f.isDir ? `enterFolder('${safeName}')` : `viewFile('${safePath}', '${f.type}')`;
+        const icon = f.isDir ? '📁' : (f.type==='exe' ? '🚀' : (f.type==='img' ? '🖼️' : '📄'));
+
+        let delBtn = '';
+        if (accessMode === 'mac' && currentUser.fileRights >= 3) {
+            delBtn = `<button class="danger" onclick="deleteFile('${safePath}'); event.stopPropagation();" style="font-size:0.6rem; padding:2px 5px; margin-top:5px;">X</button>`;
+        }
+
+        const badgeText = accessMode === 'mac' ? f.level : (dacPerms ? '✓' : '');
+
+        return `<div class="file-item" onclick="${action}">
+            <span class="badge">${badgeText}</span>
+            <div class="file-icon">${icon}</div>
+            <strong>${f.name}</strong><br>${delBtn}
+        </div>`;
+    }
+
+    // === ДІЇ З ФАЙЛАМИ ===
+    async function viewFile(filePath, type) {
+        currentViewingFile = filePath;
+
+        // Перевірка DAC доступу
+        if (accessMode === 'dac' && currentUser.user !== 'Azarov') {
+            const checkRes = await fetch(API + '/acl/check', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ user: currentUser.user, resource: filePath, action: 'view' })
+            }).then(r => r.json());
+
+            if (!checkRes.allowed) {
+                alert('⛔ Доступ заборонено: ' + checkRes.reason);
+                return;
+            }
+        }
+
+        const res = await apiGet(`/file-content?path=${encodeURIComponent(filePath)}`);
+
+        document.getElementById('view-title').innerText = filePath;
+        const body = document.getElementById('view-body');
+        const editContent = document.getElementById('edit-content');
+        const actions = document.getElementById('view-actions');
+
+        body.classList.remove('hidden');
+        editContent.classList.add('hidden');
+        actions.innerHTML = '';
+
+        if(res.type === 'image') {
+            body.innerHTML = `<img src="${res.content}" style="max-width:100%; border-radius:8px;">`;
+        } else {
+            body.innerHTML = `<pre class="file-viewer">${res.content}</pre>`;
+            editContent.value = res.content;
+        }
+
+        // Визначення прав на дії
+        let canEdit = false;
+        let canExecute = false;
+        let canDownload = false;
+
+        if (currentUser.user === 'Azarov') {
+            canEdit = true; canExecute = true; canDownload = true;
+        } else if (accessMode === 'mac') {
+            canEdit = currentUser.fileRights >= 2;
+            canExecute = currentUser.canDownload;
+            canDownload = currentUser.canDownload;
+        } else {
+            // DAC — знаходимо права через групи (union policy)
+            const acl = await apiGet('/acl');
+            const groups = await apiGet('/groups');
+            const userGroups = groups.filter(g => g.members && g.members.includes(currentUser.user));
+            let mergedPerms = { view: false, edit: false, save: false, execute: false };
+            for (const group of userGroups) {
+                const groupACL = acl[group.name] || {};
+                const perms = groupACL[filePath] || {};
+                if (perms.view) mergedPerms.view = true;
+                if (perms.edit) mergedPerms.edit = true;
+                if (perms.save) mergedPerms.save = true;
+                if (perms.execute) mergedPerms.execute = true;
+            }
+            canEdit = mergedPerms.edit;
+            canExecute = mergedPerms.execute;
+            canDownload = mergedPerms.view;
+        }
+
+        if (canEdit && res.type !== 'image') {
+            actions.innerHTML += `<button class="primary" onclick="enableEditMode()">✏️ Редагувати</button>`;
+        }
+        if (type === 'exe' && canExecute) {
+            actions.innerHTML += `<button class="success" onclick="runExe('${filePath}')">🚀 Запустити</button>`;
+        }
+        if (canDownload) {
+            actions.innerHTML += `<button class="secondary" onclick="downloadFile('${filePath}')">⬇️ Завантажити</button>`;
+        }
+
+        document.getElementById('view-modal').classList.remove('hidden');
+    }
+
+    function enableEditMode() {
+        document.getElementById('view-body').classList.add('hidden');
+        document.getElementById('edit-content').classList.remove('hidden');
+        const actions = document.getElementById('view-actions');
+        actions.innerHTML = `<button class="success" onclick="saveFileContent()" style="width:100%;">💾 Зберегти зміни</button>`;
+    }
+
+    async function saveFileContent() {
+        // DAC перевірка save
+        if (accessMode === 'dac' && currentUser.user !== 'Azarov') {
+            const checkRes = await fetch(API + '/acl/check', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ user: currentUser.user, resource: currentViewingFile, action: 'save' })
+            }).then(r => r.json());
+
+            if (!checkRes.allowed) {
+                alert('⛔ Збереження заборонено: ' + checkRes.reason);
+                return;
+            }
+        }
+
+        const content = document.getElementById('edit-content').value;
+        await apiPut('/file-content', { path: currentViewingFile, content: content });
+        alert('Файл успішно збережено!');
+        closeModal('view-modal');
+    }
+
+    function runExe(p) { alert(`🚀 Запуск програми: ${p}\n\n[ ... Симуляція виконання коду ... ]\n\n✅ Програму успішно виконано!`); }
+    function downloadFile(p) { window.open(`${API}/download?path=${encodeURIComponent(p)}`, '_blank'); }
+
+    async function deleteFile(p) {
+        if(confirm('Видалити файл: ' + p + '?')) {
+            await apiDel(`/files?path=${encodeURIComponent(p)}`);
+            refresh();
+        }
+    }
+    async function changeFileLevel(p, lvl) { await apiPut('/files/meta', {name:p, level:lvl}); }
+
+    async function createFile() {
+        await apiPost('/files', {
+            name: document.getElementById('cf-name').value,
+            type: document.getElementById('cf-type').value,
+            level: document.getElementById('cf-level').value,
+            content: document.getElementById('cf-content').value,
+            currentPath: currentPath
+        });
+        closeModal('create-modal');
+        refresh();
+    }
+
+    // === НАВІГАЦІЯ ===
+    function enterFolder(n) { currentPath = currentPath ? `${currentPath}/${n}` : n; refresh(); }
+    function goBack() { currentPath = currentPath.split('/').slice(0, -1).join('/'); refresh(); }
+    function refresh() { currentUser.user==='Azarov' ? renderAdmin() : renderUser(); }
+    function logout() { location.reload(); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openCreateModal() { document.getElementById('create-modal').classList.remove('hidden'); }
+
+    async function updateUserAttr(u, f, v) {
+        const users = await apiGet('/users');
+        const usr = users.find(x => x.user === u);
+        if(f==='clearance' || f==='fileRights') v = parseInt(v);
+        if(f==='canDownload') v = (v === true || v === 'true');
+        usr[f] = v;
+        await apiPost('/users', users);
+    }
+
+    async function userChangePass() {
+        const val = document.getElementById('u-new-pass').value;
+        if(currentUser.mode==='complex' && !checkComplexity(val).isComplex) return alert('Слабкий!');
+        await updateUserAttr(currentUser.user, 'pass', val); alert('Змінено');
+    }
+
+    async function forceUpdate() {
+        const val = document.getElementById('fc-pass').value;
+        if(!checkComplexity(val).isComplex) return alert('Слабкий!');
+        await updateUserAttr(currentUser.user, 'pass', val); location.reload();
+    }
+
+    // === КАЛЬКУЛЯТОР ===
+    function checkComplexity(p) {
+        if(!p) return {isComplex:false};
+        let s=0;
+        if(/[a-z]/.test(p)) s++; if(/[A-Z]/.test(p)) s++; if(/[0-9]/.test(p)) s++; if(/[^a-zA-Z0-9]/.test(p)) s++;
+        return {isComplex: p.length>=8 && s>=3};
+    }
+    function generatePass() {
+        const m = document.getElementById('r-mode').value;
+        let len = parseInt(document.getElementById('g-len').value);
+        const c = {l:"abcdefghijklmnopqrstuvwxyz", u:"ABCDEFGHIJKLMNOPQRSTUVWXYZ", n:"0123456789", s:"!@#$%^&*()_+"};
+        let res="", pool=c.l+c.n;
+        if(m==='complex') {
+            if(len<8) { len=8; document.getElementById('g-len').value=8; }
+            res += c.l[Math.floor(Math.random()*c.l.length)];
+            res += c.u[Math.floor(Math.random()*c.u.length)];
+            res += c.n[Math.floor(Math.random()*c.n.length)];
+            res += c.s[Math.floor(Math.random()*c.s.length)];
+            pool = Object.values(c).join('');
+        }
+        while(res.length<len) res+=pool[Math.floor(Math.random()*pool.length)];
+        res=res.split('').sort(()=>0.5-Math.random()).join('');
+        document.getElementById('r-pass').value=res;
+    }
+    function updateGenConstraint() {
+        const m = document.getElementById('r-mode').value;
+        const i = document.getElementById('g-len');
+        i.min = m==='complex'?8:1;
+        if(m==='complex' && i.value<8) i.value=8;
+    }
+    function calcEntropy() {
+        const L = (document.getElementById('c-low').checked?26:0) + (document.getElementById('c-up').checked?26:0) + (document.getElementById('c-dig').checked?10:0) + (document.getElementById('c-spc').checked?33:0);
+        const k = document.getElementById('c-len').value;
+        if(!L || !k) return;
+        const N = BigInt(L) ** BigInt(k);
+        const r = document.getElementById('calc-res');
+        r.innerHTML = `Алфавіт: ${L}, Довжина: ${k}<br>Варіантів: <b>${N.toLocaleString()}</b>`;
+        r.classList.remove('hidden');
+    }
+</script>
+</body>
+</html>

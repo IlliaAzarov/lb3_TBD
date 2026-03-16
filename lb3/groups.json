@@ -1,0 +1,33 @@
+[
+  {
+    "name": "Адміністратори",
+    "members": [
+      "Azarov"
+    ]
+  },
+  {
+    "name": "Користувачі",
+    "members": [
+      "User1",
+      "User2",
+      "User3",
+      "User4",
+      "User5"
+    ]
+  },
+  {
+    "name": "Test",
+    "members": [
+      "Test1",
+      "TestSimple",
+      "user1",
+      "TestComplexPass",
+      "MAC_Clearance1",
+      "MAC_Rights2",
+      "MAC_Rights3",
+      "MAC_NoAccess",
+      "TestIPUser",
+      "azarov"
+    ]
+  }
+]

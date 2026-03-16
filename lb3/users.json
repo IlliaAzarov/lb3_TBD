@@ -1,0 +1,127 @@
+[
+  {
+    "user": "Azarov",
+    "pass": "Admin123!",
+    "mode": "complex",
+    "clearance": 3,
+    "fileRights": 3,
+    "canDownload": false
+  },
+  {
+    "user": "User1",
+    "pass": "2h31u3b1@",
+    "mode": "complex",
+    "clearance": 3,
+    "fileRights": 3,
+    "canDownload": true
+  },
+  {
+    "user": "User2",
+    "pass": "adnaidn!@@0_A",
+    "mode": "complex",
+    "clearance": 2,
+    "fileRights": 1
+  },
+  {
+    "user": "User3",
+    "pass": "1234",
+    "mode": "simple",
+    "clearance": 1,
+    "fileRights": 2
+  },
+  {
+    "user": "User4",
+    "pass": "qnSj#2!o",
+    "mode": "complex",
+    "clearance": 1,
+    "fileRights": 3
+  },
+  {
+    "user": "User5",
+    "pass": "nnfp3qmy",
+    "mode": "simple",
+    "clearance": 0,
+    "fileRights": 0,
+    "canDownload": false
+  },
+  {
+    "user": "Test1",
+    "pass": "simples",
+    "mode": "simple",
+    "clearance": 0,
+    "fileRights": 1,
+    "canDownload": false
+  },
+  {
+    "user": "TestSimple",
+    "pass": "easy",
+    "mode": "simple",
+    "clearance": 0,
+    "fileRights": 0,
+    "canDownload": false
+  },
+  {
+    "user": "TestComplexPass",
+    "pass": "okW*cEO!8plB",
+    "mode": "complex",
+    "clearance": 0,
+    "fileRights": 0,
+    "canDownload": false
+  },
+  {
+    "user": "MAC_Clearance1",
+    "pass": "lvl1",
+    "mode": "simple",
+    "clearance": 1,
+    "fileRights": 1,
+    "canDownload": false
+  },
+  {
+    "user": "MAC_Rights2",
+    "pass": "r2",
+    "mode": "simple",
+    "clearance": 3,
+    "fileRights": 2,
+    "canDownload": true
+  },
+  {
+    "user": "MAC_Rights3",
+    "pass": "r3",
+    "mode": "simple",
+    "clearance": 3,
+    "fileRights": 3,
+    "canDownload": true
+  },
+  {
+    "user": "MAC_NoAccess",
+    "pass": "noac",
+    "mode": "simple",
+    "clearance": 3,
+    "fileRights": 0,
+    "canDownload": false
+  },
+  {
+    "user": "TestIPUser",
+    "pass": "simples",
+    "mode": "simple",
+    "clearance": 0,
+    "fileRights": 1,
+    "canDownload": false
+  },
+  {
+    "user": "azarov",
+    "pass": "123",
+    "mode": "simple",
+    "clearance": 0,
+    "fileRights": 0,
+    "canDownload": false
+  },
+  {
+    "user": "user1",
+    "pass": "123123",
+    "mode": "simple",
+    "clearance": 0,
+    "fileRights": 0,
+    "canDownload": false
+  }
+]

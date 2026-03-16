@@ -1,0 +1,72 @@
+[
+  {
+    "name": "1.txt",
+    "level": 1,
+    "type": "txt"
+  },
+  {
+    "name": "2.txt",
+    "level": 2,
+    "type": "txt"
+  },
+  {
+    "name": "3.exe",
+    "type": "exe",
+    "level": 3
+  },
+  {
+    "name": "folder",
+    "type": "folder",
+    "level": 2
+  },
+  {
+    "name": "folder/secret.txt",
+    "type": "txt",
+    "level": 2
+  },
+  {
+    "name": "folder/secret",
+    "type": "folder",
+    "level": 2
+  },
+  {
+    "name": "secret.exe",
+    "type": "exe",
+    "level": 1
+  },
+  {
+    "name": "payload.exe",
+    "type": "exe",
+    "level": 1
+  },
+  {
+    "name": "duihqdiu.txt",
+    "type": "txt",
+    "level": 3
+  },
+  {
+    "name": "t1.txt",
+    "type": "txt",
+    "level": 0
+  },
+  {
+    "name": "secret_m.txt",
+    "type": "txt",
+    "level": 3
+  },
+  {
+    "name": "mac_lvl0.txt",
+    "type": "txt",
+    "level": 0
+  },
+  {
+    "name": "mac_lvl2.txt",
+    "type": "txt",
+    "level": 2
+  },
+  {
+    "name": "ip_test_file.txt",
+    "type": "txt",
+    "level": 0
+  }
+]

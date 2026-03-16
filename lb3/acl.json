@@ -1,0 +1,476 @@
+{
+  "Azarov": {
+    "1.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "2.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "duihqdiu.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "3.exe": {
+      "view": true,
+      "edit": false,
+      "save": false,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "5.png": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": false,
+      "timeFrom": "09:00",
+      "timeTo": "18:00"
+    },
+    "secret.exe": {
+      "view": true,
+      "edit": false,
+      "save": false,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "payload.exe": {
+      "view": true,
+      "edit": false,
+      "save": false,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "t1.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "secret_m.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "ip_test_file.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    }
+  },
+  "Користувачі": {
+    "1.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "2.txt": {
+      "view": false,
+      "edit": true,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "3.exe": {
+      "view": false,
+      "edit": false,
+      "save": true,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "5.png": {
+      "view": true,
+      "edit": false,
+      "save": false,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "duihqdiu.txt": {
+      "view": false,
+      "edit": true,
+      "save": true,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "mac_lvl0.txt": {
+      "view": true,
+      "edit": true,
+      "save": false,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "mac_lvl2.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "ip_test_file.txt": {
+      "view": true,
+      "edit": false,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "secret_m.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "secret.exe": {
+      "view": true,
+      "edit": false,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "payload.exe": {
+      "view": true,
+      "edit": false,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "t1.txt": {
+      "view": true,
+      "edit": true,
+      "save": false,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    }
+  },
+  "azarov": {
+    "1.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "2.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "3.exe": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "folder/secret.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "secret.exe": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "payload.exe": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "duihqdiu.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "t1.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "secret_m.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "mac_lvl0.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "mac_lvl2.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "ip_test_file.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    }
+  },
+  "user1": {
+    "1.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "2.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "3.exe": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "folder/secret.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "secret.exe": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "payload.exe": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "duihqdiu.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "t1.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "secret_m.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "mac_lvl0.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "mac_lvl2.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "ip_test_file.txt": {
+      "view": false,
+      "edit": false,
+      "save": false,
+      "execute": false,
+      "timeFrom": null,
+      "timeTo": null
+    }
+  },
+  "Адміністратори": {
+    "1.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "2.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "3.exe": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "5.png": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "duihqdiu.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "ip_test_file.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "mac_lvl0.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "mac_lvl2.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "payload.exe": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "secret.exe": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "secret_m.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    },
+    "t1.txt": {
+      "view": true,
+      "edit": true,
+      "save": true,
+      "execute": true,
+      "timeFrom": null,
+      "timeTo": null
+    }
+  }
+}
